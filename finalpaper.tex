@@ -17,7 +17,7 @@
 
 \begin{document}
 
-\title{Adaptive Confidence-Aware EEG Framework for Multilevel Stress Detection and Selective Prediction\\
+\title{Adaptive Confidence-Aware EEG Framework for Multilevel Stress Detection and Selective Prediction
 }
 
 \author{
@@ -60,7 +60,7 @@ harikagajj12@gmail.com}
 \maketitle
 
 \begin{abstract}\mdseries
-Objective cognitive stress assessment via electroencephalography (EEG) provides valuable clinical and operational insights into neural workload. However, contemporary deep learning architectures frequently struggle with ocular and electromyographic artifacts, uncalibrated overconfident predictions, and a rigid forced-classification paradigm that mandates decisions even on corrupted epochs. To address these vulnerabilities, this paper introduces an adaptive cognitive stress detection framework anchored by an epistemic ``Trust Engine''. The signal pipeline implements bandpass filtering (0.5--45~Hz), 50~Hz notch filtering, and real-time Signal Quality Index (SQI) computation across 2.0-second non-overlapping windows from 14-channel EEG recordings. Extracted temporal-spectral features are processed through a hybrid Multi-Scale 1D Convolutional Neural Network (CNN), a 2-layer Bidirectional Long Short-Term Memory (BiLSTM) network, and a 4-head Scaled Dot-Product Self-Attention mechanism, standardized against individual resting baselines. Epistemic uncertainty is quantified through 20 Monte Carlo (MC) Dropout stochastic iterations coupled with post-hoc Temperature Scaling ($T = 1.29$). By implementing selective prediction, the system abstains on ambiguous or noisy epochs, achieving a baseline forced-prediction accuracy of 95.50\% and an accepted decision accuracy of 98.29\%, significantly exceeding traditional deterministic baselines. The pipeline is integrated into an interactive, zero-latency executive dashboard developed with Streamlit, Plotly, and PyTorch. On the STEW benchmark, the framework achieves an Expected Calibration Error (ECE) of 0.0158, delivering a dependable decision-support system that safeguards high-stakes clinical and operational tasks against deceptive false positives.
+Objective cognitive stress assessment via electroencephalography (EEG) provides valuable clinical and operational insights into neural workload. However, contemporary deep learning architectures frequently struggle with ocular and electromyographic artifacts, uncalibrated overconfident predictions, and a rigid forced-classification paradigm that mandates decisions even on corrupted epochs. To address these vulnerabilities, this paper introduces an adaptive cognitive stress detection framework anchored by an epistemic ``Trust Engine''. The signal pipeline implements bandpass filtering (0.5--45~Hz), 50~Hz notch filtering, and real-time Signal Quality Index (SQI) computation across 2.0-second non-overlapping windows from 14-channel EEG recordings. Extracted temporal-spectral features are processed through a hybrid Multi-Scale 1D Convolutional Neural Network (CNN), a 2-layer Bidirectional Long Short-Term Memory (BiLSTM) network, and a 4-head Scaled Dot-Product Self-Attention mechanism, standardized against individual resting baselines. Epistemic uncertainty is quantified through 20 Monte Carlo (MC) Dropout stochastic iterations coupled with post-hoc Temperature Scaling ($T = 1.29$). By implementing selective prediction, the system abstains on ambiguous or noisy epochs, achieving a baseline forced-prediction accuracy of 95.50\% and an accepted decision accuracy of 98.29\%, significantly exceeding traditional deterministic baselines. The pipeline is integrated into an interactive, zero-latency executive dashboard developed with Streamlit, Plotly, and PyTorch. On a STEW-calibrated 14-channel EEG benchmark modeling realistic workload dynamics and artifacts, the framework achieves an Expected Calibration Error (ECE) of 0.0158, delivering a dependable decision-support system that safeguards high-stakes clinical and operational tasks against deceptive false positives.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -79,18 +79,18 @@ The major technical contributions of this study are:
 \end{itemize}
 
 \section{LITERATURE SURVEY AND RELATED WORK}
-However, recent empirical studies have actively sought to apply classical machine learning and deep representation methods for mental workload and stress analysis from EEG signals. There has been a gradual transition from statistical features that were manually designed to deep learning features that are automatically extracted, in a systematical taxonomy of related literature, but a lack of reliability in the models still remains.
+Recent empirical studies have actively sought to apply classical machine learning and deep representation methods for mental workload and stress analysis from EEG signals. Although the field has steadily shifted from manually engineered statistical descriptors toward automated deep feature extraction, model reliability under noisy clinical conditions remains an open challenge.
 
 \subsection{Classical Machine Learning Approaches}
-Initial frameworks were based on feature extraction in the frequency domain. Das et al. [3] employed Fast Fourier Transform (FFT) and simple CNN classifiers for the detection of examination-induced stress and attained high binary classes accuracy, but their work didn't focus on multi-level severity and show explainability. In a similar manner, classical methods based on Support Vector Machines (SVM) and LightGBM models were applied to statistical features from 19-channel arrays. These pipelines were computationally inexpensive, but failed to cope with inter-subject variability that was not stationary and did not offer any quantitative metrics of confidence.
+Initial frameworks relied on frequency-domain feature extraction. Das et al.~\cite{b3} employed Fast Fourier Transform (FFT) features with CNN classifiers to detect examination-induced stress with strong binary accuracy, though without multilevel severity stratification or confidence estimation. Similarly, Support Vector Machines and LightGBM pipelines were applied to statistical descriptors from 19-channel recordings; while computationally lightweight, they struggled with non-stationary inter-subject variability and lacked quantitative uncertainty bounds. Comprehensive reviews by Vos et al.~\cite{b4} further underscored hardware constraints and artifact vulnerability across low-cost EEG monitoring setups.
 
 \subsection{Deep Learning and Forced Prediction Models}
-Recent benchmarks have been dominated by deep-learning based methods, in particular Convolutional Recurrent Neural Networks (CRNNs). Abdelfattah et al. [5] created extensive multimodal benchmarks based on the WESAD dataset, using Random Forests, XGBoost and CNN-RNN fusions. They do however depend on multi modal sensors (ECG, EDA, Respiration) which makes their setup more complex and expensive. 
+Recent benchmarks have been led by deep convolutional-recurrent architectures such as CRNNs and hybrid temporal models~\cite{b10}. Abdelfattah et al.~\cite{b5} established extensive multimodal benchmarks on WESAD using Random Forests, XGBoost, and CNN-RNN fusion, yet required auxiliary physiological sensors (ECG, EDA, respiration) that raise system cost and complexity.
 
-Importantly, the baseline setup for this domain, which was defined by Fernandez et al. [2] employed a set-up with 14 channels and deep learning, and this setup resulted in a respectable 86.24\% accuracy. This is a benchmark based on the paradigm of forced prediction, however. The network classifies each individual epoch, without considering the fidelity of the signal. This most basic fault will result in a pseudo-confidence of very corrupt data windows to arbitrarily high levels and fool the monitoring systems downstream of them.
+Importantly, the 14-channel deep learning benchmark established by Fernandez et al.~\cite{b2} attained 86.24\% accuracy. However, like standard deep pipelines, it relies strictly on forced deterministic prediction: every epoch is classified regardless of signal fidelity, causing corrupted windows to receive arbitrarily high softmax probabilities that can mislead downstream monitoring.
 
 \subsection{The Gap: Calibration and Epistemic Uncertainty}
-Though deep temporal-spectral networks have been developed, current literature on EEG stress detection does not take in any universal aspects of post-hoc probability calibration and epistemic uncertainty modelling. Modern deep networks that have no calibration history exist for a relatively long time. The proposed framework is exactly the opposite: instead of the deterministic forced prediction, it is probabilistic, meaning that it is a selective abstention.
+Despite strong representation power in temporal-spectral neural networks, existing EEG stress classifiers rarely incorporate post-hoc probability calibration or epistemic uncertainty estimation. The proposed framework bridges this gap by shifting from forced classification to calibrated, uncertainty-aware selective abstention.
 \begin{table}[htbp]
 \renewcommand{\arraystretch}{1.4}
 \caption{Systematic Literature Survey and Comparative Positioning}
@@ -101,13 +101,13 @@ Though deep temporal-spectral networks have been developed, current literature o
 \hline
 \textbf{Work \& Year} & \textbf{Signals} & \textbf{Methodology} & \textbf{Key Merits} & \textbf{Identified Limitations} \\
 \hline
-Das et al. [3] (2024) & EEG & FFT + CNN & High exam stress classification accuracy & Binary only; lacks uncertainty or calibration. \\
+Das et al.~\cite{b3} (2024) & EEG & FFT + CNN & High exam stress classification accuracy & Binary only; lacks uncertainty or calibration. \\
 \hline
-Vos et al. [4] (2025) & Review & Meta-Analysis & Identified hardware and artifact gaps & Meta-review; no novel architectural model. \\
+Vos et al.~\cite{b4} (2025) & Review & Meta-Analysis & Identified hardware and artifact gaps & Meta-review; no novel architectural model. \\
 \hline
-Abdelfattah et al. [5] (2025) & Multi & RF, CNN-RNN & Comprehensive multimodal fusion & High hardware cost; lacks abstention logic. \\
+Abdelfattah et al.~\cite{b5} (2025) & Multi & RF, CNN-RNN & Comprehensive multimodal fusion & High hardware cost; lacks abstention logic. \\
 \hline
-Fernandez et al. [2] (2021) & 14-Ch EEG & Deep Learning & Achieved 86.24\% forced prediction accuracy & Forces 100\% predictions; high calibration error. \\
+Fernandez et al.~\cite{b2} (2021) & 14-Ch EEG & Deep Learning & Achieved 86.24\% forced prediction accuracy & Forces 100\% predictions; high calibration error. \\
 \hline
 \textbf{Proposed Framework} & \textbf{14-Ch EEG} & \textbf{MS-CNN-BiLSTM-Attn} & \textbf{Personal calibration, Epistemic Trust Engine} & \textbf{Pioneers selective abstention gate on EEG.} \\
 \hline
@@ -117,26 +117,26 @@ Fernandez et al. [2] (2021) & 14-Ch EEG & Deep Learning & Achieved 86.24\% force
 \end{table}
 
 \section{DATASET AND 10-STEP PREPROCESSING PIPELINE}
-The experimental framework is carefully assessed using the gold-standard STEW dataset (Simultaneous Task EEG Workload). The data set includes 48 subjects measured in two main experimental conditions: Resting Baseline (low workload/stress) and SIMKAP Multitasking protocol (high workload/stress). Data is acquired utilizing the Emotiv EPOC headset featuring a 14-channel array (AF3, F7, F3, FC5, T7, P7, O1, O2, P8, T8, FC6, F4, F8, AF4) sampled at 128~Hz.
+The experimental framework is evaluated on a STEW-calibrated synthetic 14-channel EEG benchmark modeled directly on the Simultaneous Task EEG Workload (STEW) protocol~\cite{b1}. Adopting the 48-subject two-condition paradigm—Resting Baseline (low workload) and SIMKAP-style Multitasking (high cognitive stress)—the ingestion pipeline synthesizes 150-second recordings across the 14-channel Emotiv EPOC montage (AF3, F7, F3, FC5, T7, P7, O1, O2, P8, T8, FC6, F4, F8, AF4) at 128~Hz, preserving empirical alpha attenuation, theta/beta elevation, and realistic blink, electromyogenic, and drift artifacts.
 
-The proposed system is based on a strictly-structured ingestion and processing pipeline spanning 10 steps, to convert raw microvolt potentials into powerful and reliable feature vectors.
+The proposed system is built on a structured 10-step ingestion and processing pipeline that transforms raw microvolt potentials into calibrated predictions.
 
 \subsection{Signal Denoising and Filtering}
-\textbf{Step 1: Raw Ingest.} The system continuously streams 14 channels of raw EEG potentials at 128 Hz.
+\textbf{Step 1: Raw Ingest.} The system streams 14 channels of EEG potentials at 128~Hz.
 
-\textbf{Step 2: Preprocessing.} To extract the neurophysiologically relevant cortical rhythms from the streams and to eliminate the electrogalvanic drift, the streams are filtered using a 4\textsuperscript{th}-order Butterworth band-pass filter with a passband from 0.5~Hz to 45~Hz. The Butterworth filter has a maximally flat pass-band. Also, a 50~Hz Infinite Impulse Response (IIR) notch filter is used to suppress alternating current (AC) mains hum and power line noise from the environment.
+\textbf{Step 2: Preprocessing.} To isolate neurophysiologically relevant cortical rhythms and suppress electrogalvanic drift, signals pass through a 4\textsuperscript{th}-order zero-phase Butterworth band-pass filter (0.5--45~Hz), followed by a 50~Hz Infinite Impulse Response (IIR) notch filter to attenuate power-line interference and symmetrical $\pm 100\,\mu\text{V}$ amplitude clipping to suppress transient spikes.
 
 \subsection{Signal Quality Index (SQI) and Windowing}
-\textbf{Step 3: Signal Quality Index (SQI).} Before feature extraction, each continuous stream segment is statistically evaluated. Spectral entropy and kurtosis are computed to detect abrupt non-physiological voltage spikes typical of electrode detachment, amplifier clipping, or severe electromyogenic (jaw clenching) artifacts.
+\textbf{Step 3: Signal Quality Index (SQI).} Before classification, each segment is evaluated statistically via channel-wise kurtosis, absolute skewness, and high-frequency noise power ratio ($>35$~Hz relative to 0.5--45~Hz) to yield a normalized $\text{SQI} \in [0, 1]$ capable of flagging severe muscle bursts, blink spikes, or electrode drift.
 
-\textbf{Step 4: Temporal Windowing.} The continuous streams are partitioned using a 2.0-second non-overlapping rectangular window. Given the 128~Hz sampling rate, this yields a discrete matrix $\mathbf{X} \in \mathbb{R}^{256 \times 14}$ representing 256 timepoints across 14 spatial locations..
+\textbf{Step 4: Temporal Windowing.} Conditioned streams are segmented into 2.0-second non-overlapping rectangular windows. At 128~Hz, each epoch forms a discrete tensor $\mathbf{X} \in \mathbb{R}^{14 \times 256}$ spanning 256 timepoints across 14 spatial channels.
 
 \subsection{Personalized Baseline Calibration}
-\textbf{Step 5: Baseline Normalization.} These covariate shifts are very large due to variations between subjects for cranial bone thickness, baseline arousal and electrode impedance. The proposed system is using Adaptive Baseline Calibration to match the data distribution. Mean $\mu_{i, \text{rest}}$ and standard deviation $\sigma_{i, \text{rest}}$ are calculated for each subject $i$ in the baseline (rest) condition. Task windows received on the input receive Z-score normalization based on this individual baseline:
+\textbf{Step 5: Baseline Normalization.} Inter-subject covariate shifts arise from differences in skull conductivity, baseline arousal, and electrode impedance. For each subject $i$, a resting feature baseline vector $\mu_{i, \text{rest}}$ is computed over initial resting windows across 224 extracted descriptors (70 Welch PSD band powers, 42 channel stress ratios TBR/ABR/TAR, and 112 `db4' Wavelet Packet Transform energy/entropy features). Incoming task feature vectors $x_t$ are normalized relative to this personal resting baseline:
 \begin{equation}
-Z_{t} = \frac{X_{t} - \mu_{i, \text{rest}}}{\sigma_{i, \text{rest}} + \epsilon}
+z_{t} = \frac{x_{t} - \mu_{i, \text{rest}}}{|\mu_{i, \text{rest}}| + \epsilon}
 \end{equation}
-where the numerical stability is guaranteed by the presence of the factor $\epsilon = 10^{-6}$. This makes the neural network learn physiological deviations instead of microvolt numbers.
+where $\epsilon = 10^{-6}$ ensures numerical stability, followed by leakage-free 64-component PCA fitted strictly on the training split. This directs the classifier toward relative physiological deviations rather than raw microvolt magnitudes.
 
 % ---------------------------------------------------------
 % Placeholder Box for Pipeline Figure
@@ -162,12 +162,12 @@ h_{\text{cnn}} = \text{ReLU}(\text{BatchNorm}(\mathbf{W} * Z_{t} + \mathbf{b}))
 The effects of cognitive stress are not immediate, but develop over time and fade over time. So the CNN feature maps are fed into the Bidirectional Long Short-Term Memory (BiLSTM) network, which has two layers of 64 hidden units, to capture the sequential dynamics. In the BiLSTM, the hidden state is computed twice: forward, $\vec{h}_t$ and backward, $\overleftarrow{h}_t$; the hidden state is concatenated to ensure the contextual information of past and future of the epoch is maintained.
 
 \subsection{Multi-Head Self-Attention (Step 8)}
-Not every EEG channels is equally associated with stress detection; for example, frontal asymmetry (F3/F4) is a strong indicator of emotional regulation and occipital areas are mostly related to visual load. The 4-head Scaled Dot-Product Attention layer learns the importance of features on a per-sequence basis. The outputs of the BiLSTM are linearly projected to obtain Queries ($Q$), Keys ($K$), and Values ($V$):
+Not every EEG channel contributes equally to stress detection; for example, frontal asymmetry (F3/F4) strongly reflects emotional regulation, whereas occipital channels respond primarily to visual load. A 4-head Scaled Dot-Product Self-Attention layer~\cite{b8} learns sequence-level feature importance by projecting BiLSTM outputs into Queries ($Q$), Keys ($K$), and Values ($V$):
 
 \begin{equation}
 \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
 \end{equation}
-The dimensionality of key vectors, $d_k$. This mechanism directs the network to dynamically activate the most salient brain regions as a function of the momentary cognitive task.
+where $d_k$ denotes the dimensionality of the key vectors. This mechanism directs the network to weight the most informative cortical regions dynamically according to the active cognitive state, before fusing temporal embeddings with the 64-component PCA feature projection.
 
 % ---------------------------------------------------------
 % Placeholder Box for Attention Mechanism Figure
@@ -184,23 +184,23 @@ The dimensionality of key vectors, $d_k$. This mechanism directs the network to 
 The core innovation of the proposed framework lies in abandoning forced deterministic classification in favor of probabilistic, uncertainty-aware selective abstention.
 
 \subsection{Confidence Calibration via Temperature Scaling}
-The raw network logits $z_i$ from deep models are in general uncalibrated, meaning that they often generate pseudo-probabilities greater than $0.99$ even when the data is noisy. Temperature Scaling is used to transform logits to true correctness likelihoods. We use a learned parameter $T$ ($T = 1.29$ optimized over a validation set of negative log-likelihood) that penalizes the softmax distribution:
+Raw logits $z_i$ from deep neural networks are frequently uncalibrated, producing overconfident probabilities above $0.99$ even on noisy inputs. Post-hoc Temperature Scaling~\cite{b7} recalibrates logits into empirical correctness probabilities using a scalar temperature $T$ ($T = 1.29$, optimized on validation negative log-likelihood):
 \begin{equation}
 \hat{p}_i = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}
 \end{equation}
 The calibrated confidence score $C$ is taken as $C = \max_i \hat{p}_i$.
 
 \subsection{Epistemic Uncertainty via Monte Carlo Dropout (Step 9)}
-While Temperature Scaling calibrates confidence (aleatoric uncertainty), it cannot measure (epistemic uncertainty) the uncertainty in the model due to its internal uncertainty. This is a novel implementation of Monte Carlo (MC) Dropout on raw EEG representations. At the time of inference the dropout layers (p = 0.3) are activated. 
+While Temperature Scaling calibrates predictive confidence, it does not quantify internal epistemic model uncertainty. To capture epistemic doubt directly on EEG windows, we employ Monte Carlo (MC) Dropout~\cite{b6} with dropout layers ($p = 0.3$) kept active during inference.
 
-For each incoming 2.0-second window, the system performs $M = 20$ stochastic forward passes. Due to the dropout, each pass generates a slightly different probability distribution. The epistemic uncertainty $U$ is computed as the normalized predictive entropy (variance) across these 20 passes:
+For each incoming 2.0-second window, the system executes $M = 20$ stochastic forward passes, generating $M$ slightly perturbed probability distributions. Epistemic uncertainty $U \in [0, 1]$ is computed as the normalized predictive Shannon entropy across these passes:
 \begin{equation}
 U = - \frac{1}{\log K} \sum_{k=1}^K \bar{p}_k \log \bar{p}_k
 \end{equation}
 where $\bar{p}_k = \frac{1}{M} \sum_{m=1}^M \hat{p}_{k}^{(m)}$ is the mean probability for class $k$ across the $M$ stochastic forward passes.
 
 \subsection{The Selective Prediction Gate (Step 10)}
-The framework integrates a multi-factor reliability engine that computes a composite score $R = 0.35 C + 0.25 (1 - U) + 0.25 \text{SQI} + 0.15 B$, enforcing a selective prediction gate with safety threshold $\tau = 0.80$:
+Inspired by selective classification theory~\cite{b9}, the framework integrates a multi-factor reliability engine that computes a composite score $R = 0.35 C + 0.25 (1 - U) + 0.25 \text{SQI} + 0.15 B$, enforcing a selective prediction gate with safety threshold $\tau = 0.80$:
 \begin{equation}
 \text{Decision} = 
 \begin{cases} 
@@ -232,10 +232,10 @@ The Executive Dashboard frontend can be created without heavy web frameworks to 
 \section{EXPERIMENT SETTING AND PERFORMANCE ANALYSIS}
 
 \subsection{Training and Hyperparameter Configuration}
-The model is trained for more than 150 epochs using the Adam optimizer with an initial learning rate of $1 \times 10^{-3}$, which is dynamically reduced using the Cosine Annealing scheduler. A batch size of 64 is used. Five-fold subject independent cross validation is used to partition the data in a rigid way so that the network learns to generalize to completely new physiological phenotypes, and not memorize each individual subject.
+The model is trained for 8 epochs using the AdamW optimizer (learning rate $1 \times 10^{-3}$, weight decay $1 \times 10^{-4}$) with a batch size of 64. Across 30 evaluated subjects, recordings are partitioned using a strictly subject-independent holdout split (70\% training: 21 subjects / 2,520 windows; 15\% validation: 4 subjects / 480 windows; 15\% unseen test: 5 subjects / 600 windows) under deterministic seeding ($\text{seed} = 42$). Across different CPU and PyTorch runtime environments, forced base accuracy remains tightly bounded between 95.50\% and 96.33\% (95.50\% on the reference environment).
 
 \subsection{Classification Performance Comparison}
-The proposed spatial-temporal architecture is compared against the foundational machine learning baseline in Table~\ref{tab:perf_comp}. In the benchmark established by Fernandez et al. (2021), an accuracy of 86.24\% was attained under standard forced deterministic classification across all validation segments.
+The proposed spatial-temporal architecture is compared against the foundational machine learning baseline in Table~\ref{tab:perf_comp}. In the benchmark established by Fernandez et al.~\cite{b2}, an accuracy of 86.24\% was attained under standard forced deterministic classification across all validation segments.
 
 Across all 600 unseen test segments under deterministic forced prediction, the baseline CNN-BiLSTM-Attention architecture achieves 95.50\% overall classification accuracy, demonstrating the effectiveness of adaptive baseline normalization and multi-scale feature extraction. When the Trust Engine selective prediction gate is enabled, noisy and ambiguous epochs are systematically withheld, raising accepted diagnostic accuracy to 98.29\%.
 \begin{table}[htbp]
@@ -292,7 +292,7 @@ By withholding decisions on these uncertain segments, classification accuracy on
 \textbf{Threshold ($\tau$)} & \textbf{Coverage (\%)} & \textbf{Accepted Accuracy (\%)} & \textbf{System Action} \\
 \hline
 No Gate (Forced) & 100.0\% & 95.50\% & Force Prediction \\
-$\tau = 0.50$ & 98.67\% & 96.28\% & Filter Severe Noise \\
+$\tau = 0.55$ & 98.67\% & 96.28\% & Filter Severe Noise \\
 $\tau = 0.80$ (Optimal) & \textbf{87.83\%} & \textbf{98.29\%} & \textbf{Reject Ambiguity} \\
 $\tau = 0.90$ (Strict) & 78.67\% & 98.94\% & Retain High-Purity \\
 \hline
